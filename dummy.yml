@@ -1,0 +1,10 @@
+---
+- name: Dummy file
+  hosts: all
+  gather_facts: false
+
+  tasks:
+
+    - name: Show hello
+      ansible.builtin.debug:
+        msg: "Hello this is a dummy task"

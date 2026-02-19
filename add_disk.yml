@@ -1,0 +1,16 @@
+---
+- name: Hot-plug and persist an existing disk to a Virtual Machine
+  hosts: all
+  gather_facts: false
+  vars: # You define these vars from the job template in automation controller
+    vm_name:
+    ns:
+    disk_name:
+
+  tasks:
+
+    - name: Hot-plug disk to running VM by using virtctl
+      ansible.builtin.command:
+        cmd: >-
+          virtctl addvolume {{ vm_name }} --volume-name={{ disk_name }}
+          --persist -n {{ ns }} --kubeconfig auth/kubeconfig
